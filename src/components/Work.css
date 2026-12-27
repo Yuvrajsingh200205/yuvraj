@@ -308,3 +308,71 @@
     order: -1;
   }
 }
+
+/* Phones: short cards that pin and stack, like a deck */
+@media (max-width: 640px) {
+  .case {
+    gap: 1.15rem;
+    padding: 0.75rem 0.75rem 1.25rem;
+    border-radius: 26px;
+    box-shadow: 0 -10px 26px -16px rgba(6, 40, 43, 0.35);
+  }
+  .case .browser {
+    border-radius: 18px;
+  }
+  .case-body {
+    gap: 0.6rem;
+    padding-inline: 0.5rem;
+  }
+  .case h3 {
+    font-size: 1.85rem;
+  }
+  .case-built,
+  .case-note {
+    display: none;
+  }
+  .case-links {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-top: 0.5rem;
+  }
+  .case-link {
+    justify-content: center;
+    min-height: 50px;
+  }
+  .crm {
+    padding: 1.35rem;
+  }
+  .crm .case-note {
+    display: block;
+  }
+  .crm .case-links {
+    display: flex;
+  }
+  .crm-stages {
+    flex-wrap: nowrap;
+    margin-inline: -1.35rem;
+    padding-inline: 1.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .crm-stages button {
+    flex: none;
+    min-height: 44px;
+  }
+  /* Only the picked stage, so the board stays one glance tall */
+  .crm-module:not(.is-on) {
+    display: none;
+  }
+  .crm-modules {
+    min-height: 104px;
+    align-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 700px) {
+  .case {
+    position: sticky;
+    top: calc(78px + var(--i) * 9px);
+  }
+}

@@ -191,14 +191,59 @@
 }
 
 @media (max-width: 640px) {
+  .hero {
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
+  }
+  .hero h1 {
+    font-size: 12.2vw;
+  }
+  .hero-line {
+    white-space: nowrap;
+  }
+  .hero-side {
+    width: 100%;
+    gap: 1.25rem;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    min-height: 54px;
+    padding-inline: 0.5rem;
+  }
+
+  /* The fan holds phones here, not browser windows */
   .fan {
-    --card: 72vw;
+    --card: min(54vw, 230px);
+    margin-top: 2.25rem;
   }
   .fan-stage {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 390 / 730;
+    touch-action: pan-y;
+  }
+  .fan-card {
+    border: 5px solid #001113;
+    border-radius: 28px;
+    background: #001113;
+    box-shadow:
+      0 0 0 1.5px rgba(255, 255, 255, 0.28),
+      0 30px 50px -20px rgba(0, 14, 16, 0.9);
+  }
+  .fan-card img {
+    border-radius: 22px;
+  }
+  .fan-bar {
+    margin-top: 1.75rem;
   }
   .fan-caption {
     flex: 1;
     width: auto;
+    min-width: 0;
+  }
+  .fan-caption strong {
+    font-size: 1rem;
   }
 }

@@ -39,3 +39,17 @@
   background: var(--white);
   border-color: var(--white);
 }
+
+@media (max-width: 640px) {
+  .cta-band-links {
+    display: grid;
+    justify-content: stretch;
+    justify-self: stretch;
+  }
+  .cta-band-links .btn {
+    min-height: 54px;
+  }
+  .cta-band-links .btn-primary {
+    order: -1;
+  }
+}

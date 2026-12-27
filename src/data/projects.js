@@ -10,6 +10,63 @@ export const categories = {
 // Hand-picked work shown as large case studies.
 export const featured = [
   {
+    id: "yowflow",
+    tone: "#dff2b4",
+    title: "Yowflow studio CRM",
+    client: "CRM for photo and video studios",
+    category: "crm",
+    summary:
+      "Runs the business side of a photography studio on one record per project, from the first enquiry to the final payment.",
+    built: [
+      "Lead pipeline, shoot scheduling and freelancers",
+      "Quotes, invoices and payment tracking with PDFs",
+      "Client portal with private galleries",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/work/yowflow.webp",
+    imageMobile: "/work/yowflow-m.webp",
+    live: "https://yowflowcrm.vercel.app/",
+    code: "https://github.com/Yuvrajsingh200205/yowflowcrm",
+  },
+  {
+    id: "schotest",
+    tone: "#ffe5ab",
+    title: "Schotest Public School",
+    client: "Built during my internship at Schotest, Gurgaon",
+    category: "website",
+    summary:
+      "A school website parents can actually use: principal's message, admissions, news and events, and a gallery of student life.",
+    built: [
+      "Admissions call-to-action on every page",
+      "News and events blocks the school can update",
+      "Layout tested from phones to projector screens",
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    image: "/work/schotest.webp",
+    imageMobile: "/work/schotest-m.webp",
+    live: "https://school-template-11jv.vercel.app/",
+    code: "https://github.com/Yuvrajsingh200205/School_template",
+  },
+  {
+    id: "wpp",
+    tone: "#c8ebe2",
+    title: "Wedding Photo Planet",
+    client: "Photography agency",
+    category: "website",
+    summary:
+      "A photography agency's site: gallery, services, freelancers, blog and contact, with the photos doing most of the talking.",
+    built: [
+      "Photo carousel on the first screen",
+      "Gallery and services pages",
+      "Freelancer, blog and contact pages",
+    ],
+    stack: ["Next.js", "React", "Swiper"],
+    image: "/work/wpp.webp",
+    imageMobile: "/work/wpp-m.webp",
+    live: "https://wpp-site-tau.vercel.app/",
+    code: "https://github.com/Yuvrajsingh200205/wpp-site",
+  },
+  {
     id: "suh-admin",
     tone: "#dde5ff",
     title: "SUH Tech admin panel",
@@ -24,6 +81,7 @@ export const featured = [
     ],
     stack: ["React", "REST APIs", "JWT auth"],
     image: "/work/suh-admin.webp",
+    imageMobile: "/work/suh-admin-m.webp",
     live: "https://admin-suh-tech.vercel.app/login",
     code: "https://github.com/suhtechpvtltdbuisness-collab/Admin_SUH_Tech",
     note: "Built with the SUH Tech team",
@@ -43,26 +101,9 @@ export const featured = [
     ],
     stack: ["React", "Redux Toolkit", "Tailwind CSS"],
     image: "/work/flavoro.webp",
+    imageMobile: "/work/flavoro-m.webp",
     live: "https://food-web-seven-alpha.vercel.app/",
     code: "https://github.com/Yuvrajsingh200205/food-web",
-  },
-  {
-    id: "schotest",
-    tone: "#ffe5ab",
-    title: "Schotest Public School",
-    client: "Built during my internship at Schotest, Gurgaon",
-    category: "website",
-    summary:
-      "A school website parents can actually use: principal's message, admissions, news and events, and a gallery of student life.",
-    built: [
-      "Admissions call-to-action on every page",
-      "News and events blocks the school can update",
-      "Layout tested from phones to projector screens",
-    ],
-    stack: ["HTML", "CSS", "JavaScript"],
-    image: "/work/schotest.webp",
-    live: "https://school-template-11jv.vercel.app/",
-    code: "https://github.com/Yuvrajsingh200205/School_template",
   },
   {
     id: "kings",
@@ -79,6 +120,7 @@ export const featured = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     image: "/work/kings-college.webp",
+    imageMobile: "/work/kings-college-m.webp",
     live: "https://king-s-codebase.vercel.app/",
     code: "https://github.com/Yuvrajsingh200205/king-s-codebase",
   },
@@ -97,6 +139,7 @@ export const featured = [
     ],
     stack: ["React", "Vite", "Lucide icons"],
     image: "/work/intern-project.webp",
+    imageMobile: "/work/intern-project-m.webp",
     live: "https://intern-project-wheat.vercel.app/",
     code: "https://github.com/Yuvrajsingh200205/intern_project",
   },
@@ -122,6 +165,7 @@ export const crmShowcase = {
 // Friendly names and one-line descriptions for the live GitHub feed.
 // Repos not listed here still appear, using their GitHub description.
 export const repoMeta = {
+  yowflowcrm: { title: "Yowflow studio CRM", category: "crm", text: "Leads, shoots, invoices and client galleries for photo studios." },
   "csv-viewer": { title: "CSV Viewer", category: "app", text: "Drop in a CSV and sort, filter and search it in the browser." },
   trivaanadds: { title: "Trivaan Ads website", category: "website", text: "Agency site with services, portfolio and blog pages in Next.js." },
   "wpp-site": { title: "Wedding Photo Planet", category: "website", text: "Photography studio site: gallery, about, blog and contact with map." },

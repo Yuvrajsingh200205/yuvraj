@@ -249,3 +249,33 @@ main h1 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Phones ─────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  /* Room for the tab bar under the last line of the footer */
+  body {
+    background: var(--ink);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  main {
+    background: var(--paper);
+  }
+  main > :first-child:not(.hero) {
+    padding-top: 6.75rem;
+  }
+  [id] {
+    scroll-margin-top: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-xl: 2.35rem;
+    --t-2xl: 2.9rem;
+    --t-md: 1.125rem;
+  }
+  .section-head {
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+}

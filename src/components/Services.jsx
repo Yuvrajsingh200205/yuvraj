@@ -21,7 +21,7 @@ const services = [
     seen: [
       { label: "Schotest Public School", href: "https://school-template-11jv.vercel.app/" },
       { label: "King's College International", href: "https://king-s-codebase.vercel.app/" },
-      { label: "Wendigo IT health check", href: "https://intern-project-wheat.vercel.app/" },
+      { label: "Wedding Photo Planet", href: "https://wpp-site-tau.vercel.app/" },
     ],
   },
   {
@@ -39,6 +39,7 @@ const services = [
     ],
     stack: "React, Node.js, PostgreSQL / MongoDB",
     seen: [
+      { label: "Yowflow studio CRM", href: "https://yowflowcrm.vercel.app/" },
       { label: "SUH Tech admin panel", href: "https://admin-suh-tech.vercel.app/login" },
       { label: "Construction CRM (code)", href: "https://github.com/Yuvrajsingh200205/crm-project" },
     ],

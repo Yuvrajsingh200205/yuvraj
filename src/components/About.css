@@ -144,3 +144,12 @@
     max-width: 340px;
   }
 }
+
+@media (max-width: 640px) {
+  .about-photo {
+    max-width: none;
+  }
+  .about-photo img {
+    aspect-ratio: 1;
+  }
+}

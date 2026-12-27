@@ -107,3 +107,10 @@
   white-space: nowrap;
   color: #12494d;
 }
+
+@media (max-width: 640px) {
+  .footer-links a,
+  .footer-legal a {
+    padding-block: 0.6rem;
+  }
+}

@@ -59,3 +59,37 @@
     margin-bottom: 0.25rem;
   }
 }
+
+/* Phones: a timeline to follow down the page */
+@media (max-width: 640px) {
+  .step,
+  .step:first-child {
+    position: relative;
+    gap: 0.3rem;
+    padding: 0 0 2rem 2.1rem;
+    border-top: 0;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: inset 0 0 0 5px var(--ink);
+  }
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 1.9rem;
+    bottom: -0.15rem;
+    width: 2px;
+    background: var(--brand-soft);
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+}

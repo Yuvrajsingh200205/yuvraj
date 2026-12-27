@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { featured, categories } from "../data/projects";
 import Icon from "./Icon";
@@ -14,11 +14,14 @@ function offset(i, active) {
 
 /**
  * The featured projects, spread like a peacock's tail.
+ * On phones the cards are the sites' own mobile views, and the fan can be swiped.
  * Picking a card brings it to the centre; the caption links to the live site.
  */
 export default function FeatherFan() {
   const [active, setActive] = useState(START);
   const [spread, setSpread] = useState(false);
+  // A swipe ends with a click on the card under the finger; ignore that one.
+  const swiped = useRef(false);
   const project = featured[active];
 
   useEffect(() => {
@@ -30,7 +33,16 @@ export default function FeatherFan() {
 
   return (
     <div className="fan" role="group" aria-label="Featured projects">
-      <div className="fan-stage">
+      <motion.div
+        className="fan-stage"
+        onPanEnd={(_, info) => {
+          const { x, y } = info.offset;
+          if (Math.abs(x) < 40 || Math.abs(x) < Math.abs(y)) return;
+          swiped.current = true;
+          setTimeout(() => (swiped.current = false), 50);
+          step(x < 0 ? 1 : -1);
+        }}
+      >
         {featured.map((p, i) => {
           const d = offset(i, active);
           const far = Math.abs(d);
@@ -42,7 +54,7 @@ export default function FeatherFan() {
               className="fan-card"
               aria-label={`Show ${p.title}`}
               aria-pressed={d === 0}
-              onClick={() => setActive(i)}
+              onClick={() => !swiped.current && setActive(i)}
               style={{ zIndex: 10 - far }}
               initial={{ opacity: 0, y: 120 }}
               animate={{
@@ -54,12 +66,15 @@ export default function FeatherFan() {
               }}
               transition={{ type: "spring", stiffness: 120, damping: 20, mass: 0.9 }}
             >
-              <img src={p.image} alt="" width="1600" height="890" draggable="false" />
+              <picture>
+                <source media="(max-width: 640px)" srcSet={p.imageMobile} />
+                <img src={p.image} alt="" draggable="false" />
+              </picture>
               <span className="fan-shade" style={{ opacity: far * 0.22 }} />
             </motion.button>
           );
         })}
-      </div>
+      </motion.div>
 
       <div className="fan-bar">
         <button type="button" onClick={() => step(-1)} aria-label="Previous project">

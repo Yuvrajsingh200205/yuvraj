@@ -225,3 +225,73 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones: one row to swipe, with the next card showing at the edge */
+@media (max-width: 640px) {
+  .svc-grid {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .svc-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .svc {
+    flex: 0 0 84%;
+    gap: 1.1rem;
+    padding: 1.35rem;
+    border-radius: 26px;
+    scroll-snap-align: start;
+  }
+  .svc h3,
+  .svc.svc-shopify h3 {
+    font-size: 2rem;
+    line-height: 1.02;
+  }
+  .svc-line {
+    font-size: 1.05rem;
+  }
+  .svc-line + p,
+  .svc-stack {
+    display: none;
+  }
+  .svc-body {
+    gap: 1.1rem;
+  }
+  .svc-shots,
+  .svc-shot,
+  .svc-modules {
+    flex: none;
+    height: 190px;
+  }
+  .svc-shots,
+  .svc-shot {
+    margin: -1.35rem -1.35rem 0;
+  }
+  .svc-modules {
+    height: 168.65px;
+    align-content: flex-start;
+    overflow: hidden;
+    gap: 0.4rem;
+  }
+  .svc-modules li {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.875rem;
+  }
+  .svc.svc-shopify h3 {
+    font-size: 3.7rem;
+    line-height: 0.95;
+    margin-bottom: 0.4rem;
+  }
+  .svc-shopify .svc-line + p {
+    display: block;
+  }
+  .svc-seen {
+    margin-top: auto;
+  }
+}

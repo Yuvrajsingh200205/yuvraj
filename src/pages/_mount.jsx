@@ -3,10 +3,8 @@ import ReactDOM from "react-dom/client";
 import { MotionConfig } from "framer-motion";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
-import "@fontsource/figtree/400.css";
-import "@fontsource/figtree/500.css";
-import "@fontsource/figtree/600.css";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import "../styles/global.css";
 
 /**

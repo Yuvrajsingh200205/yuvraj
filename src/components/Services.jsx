@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
+import { crmShowcase } from "../data/projects";
 import Icon from "./Icon";
 import "./Services.css";
 
@@ -44,6 +44,21 @@ const services = [
     ],
   },
   {
+    id: "shopify",
+    title: "Shopify stores",
+    line: "Sell online with a store that looks like your brand.",
+    detail:
+      "Custom Shopify themes and changes in Liquid: product pages, gift builders, collections and checkout tweaks for stores that have outgrown a stock theme.",
+    includes: [
+      "Custom theme or changes to your current one",
+      "Product, collection and landing pages",
+      "Speed and mobile fixes",
+      "App setup and payment configuration",
+    ],
+    stack: "Shopify, Liquid, JavaScript",
+    seen: [],
+  },
+  {
     id: "apps",
     title: "Custom web apps",
     line: "When your idea doesn't fit a template.",
@@ -63,101 +78,81 @@ const services = [
       { label: "AutoApply AI (code)", href: "https://github.com/Yuvrajsingh200205/autoapply-ai" },
     ],
   },
-  {
-    id: "shopify",
-    title: "Shopify stores",
-    line: "Sell online with a store that looks like your brand.",
-    detail:
-      "Custom Shopify themes and changes in Liquid: product pages, gift builders, collections and checkout tweaks for stores that have outgrown a stock theme.",
-    includes: [
-      "Custom theme or changes to your current one",
-      "Product, collection and landing pages",
-      "Speed and mobile fixes",
-      "App setup and payment configuration",
-    ],
-    stack: "Shopify, Liquid, JavaScript",
-    seen: [],
-  },
 ];
 
-export default function Services() {
-  const [open, setOpen] = useState("websites");
+/** What sits at the top of each card: real screens, or the real module list. */
+const visuals = {
+  websites: (
+    <div className="svc-shots">
+      <img src="/work/kings-college.webp" alt="King's College International website" loading="lazy" />
+      <img src="/work/schotest.webp" alt="Schotest Public School website" loading="lazy" />
+    </div>
+  ),
+  crm: (
+    <ul className="svc-modules" aria-label="Modules from the construction CRM">
+      {crmShowcase.groups
+        .flatMap((g) => g.modules.slice(0, 3))
+        .map((m) => (
+          <li key={m}>{m}</li>
+        ))}
+    </ul>
+  ),
+  apps: (
+    <div className="svc-shot">
+      <img src="/work/flavoro.webp" alt="Flavoro food ordering app" loading="lazy" />
+    </div>
+  ),
+};
 
+export default function Services() {
   return (
     <section className="services" id="services">
       <div className="wrap">
         <div className="section-head">
-          <h2>What I build</h2>
-          <p>
-            Four kinds of work. Open one to see what's included and where you can see it
-            running.
-          </p>
+          <h2>What I can build for you</h2>
+          <p>Four kinds of work, with links to the ones you can open and try.</p>
         </div>
 
-        <ul className="svc-list">
-          {services.map((s) => {
-            const isOpen = open === s.id;
-            return (
-              <li key={s.id} className={`svc ${isOpen ? "is-open" : ""}`}>
-                <h3>
-                  <button
-                    className="svc-trigger"
-                    aria-expanded={isOpen}
-                    aria-controls={`svc-${s.id}`}
-                    onClick={() => setOpen(isOpen ? null : s.id)}
-                  >
-                    <span className="svc-title">{s.title}</span>
-                    <span className="svc-line">{s.line}</span>
-                    <span className="svc-icon">
-                      <Icon name="plus" size={20} />
-                    </span>
-                  </button>
-                </h3>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`svc-${s.id}`}
-                      className="svc-body"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <div className="svc-grid">
-                        <div className="svc-detail">
-                          <p>{s.detail}</p>
-                          <p className="svc-stack">
-                            Usually built with <strong>{s.stack}</strong>
-                          </p>
-                        </div>
-                        <ul className="svc-includes">
-                          {s.includes.map((item) => (
-                            <li key={item}>
-                              <Icon name="check" size={16} />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        {s.seen.length > 0 && (
-                          <div className="svc-seen">
-                            <p>See it running</p>
-                            {s.seen.map((x) => (
-                              <a key={x.href} href={x.href} target="_blank" rel="noreferrer">
-                                {x.label}
-                                <Icon name="external" size={14} />
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="svc-grid">
+          {services.map((s) => (
+            <motion.article
+              key={s.id}
+              className={`svc svc-${s.id}`}
+              initial={{ y: 36 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {visuals[s.id]}
+              <div className="svc-body">
+                <div className="svc-copy">
+                  <h3>{s.title}</h3>
+                  <p className="svc-line">{s.line}</p>
+                  <p>{s.detail}</p>
+                </div>
+                <ul className="svc-includes">
+                  {s.includes.map((item) => (
+                    <li key={item}>
+                      <Icon name="check" size={16} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {s.seen.length > 0 && (
+                <div className="svc-seen">
+                  {s.seen.map((x) => (
+                    <a key={x.href} href={x.href} target="_blank" rel="noreferrer">
+                      {x.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  ))}
+                </div>
+              )}
+              <p className="svc-stack">Built with {s.stack}</p>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

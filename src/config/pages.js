@@ -18,7 +18,7 @@ export const pages = [
     file: "index.html",
     path: "/",
     entry: "/src/pages/home.jsx",
-    title: "Yuvraj Singh | websites, CRMs and web apps",
+    title: "Shyam Tech Solutions | websites, CRMs and web apps",
     description:
       "I design and build websites, CRMs and custom web apps for schools, studios, shops and service companies in Delhi NCR. Every project has a live link or public code.",
     image: "/work/suh-website.webp",
@@ -29,7 +29,7 @@ export const pages = [
     file: "work/index.html",
     path: "/work/",
     entry: "/src/pages/work.jsx",
-    title: "Work: live sites, CRMs and web apps | Yuvraj Singh",
+    title: "Work: live sites, CRMs and web apps | Shyam Tech Solutions",
     description:
       "Case studies with a live link or public repository for each one: an IT company admin panel, a food ordering app, school websites and a construction CRM.",
     image: "/work/suh-admin.webp",
@@ -43,7 +43,7 @@ export const pages = [
     title: "About Yuvraj Singh, full-stack developer in Delhi NCR",
     description:
       "A full-stack developer from Delhi NCR building websites, admin panels and CRMs for real businesses since early 2024. Where I have worked and how I work with clients.",
-    image: "/work/yuvraj.webp",
+    image: "/work/founder.webp",
     imageAlt: "Yuvraj Singh",
     sitemap: { priority: "0.7", changefreq: "yearly" },
   },
@@ -51,7 +51,7 @@ export const pages = [
     file: "faq/index.html",
     path: "/faq/",
     entry: "/src/pages/faq.jsx",
-    title: "Questions about working with me | Yuvraj Singh",
+    title: "Questions about working with me | Shyam Tech Solutions",
     description:
       "Timelines, pricing, who owns the code, what happens after launch, and what I need from you before a project starts. Answered plainly, before you get in touch.",
     image: "/work/suh-website.webp",
@@ -62,7 +62,7 @@ export const pages = [
     file: "contact/index.html",
     path: "/contact/",
     entry: "/src/pages/contact.jsx",
-    title: "Start a project | Yuvraj Singh",
+    title: "Start a project | Shyam Tech Solutions",
     description:
       "Tell me what the business does and what is getting in the way. A short brief is enough to start, and you will hear back within one working day.",
     image: "/work/suh-website.webp",
@@ -73,7 +73,7 @@ export const pages = [
     file: "privacy/index.html",
     path: "/privacy/",
     entry: "/src/pages/privacy.jsx",
-    title: "Privacy policy | Yuvraj Singh",
+    title: "Privacy policy | Shyam Tech Solutions",
     description:
       "What this site collects, why, how long it is kept and how to have it deleted. Covers the contact form, website analytics and server logs.",
     image: "/work/suh-website.webp",
@@ -84,7 +84,7 @@ export const pages = [
     file: "terms/index.html",
     path: "/terms/",
     entry: "/src/pages/terms.jsx",
-    title: "Terms and conditions | Yuvraj Singh",
+    title: "Terms and conditions | Shyam Tech Solutions",
     description:
       "The terms for using this website and the terms that apply to project work: quotes, payment, ownership of the code, revisions and liability.",
     image: "/work/suh-website.webp",
@@ -95,7 +95,7 @@ export const pages = [
     file: "thank-you/index.html",
     path: "/thank-you/",
     entry: "/src/pages/thank-you.jsx",
-    title: "Message received | Yuvraj Singh",
+    title: "Message received | Shyam Tech Solutions",
     description:
       "Your message reached me. Here is what happens next and when to expect a reply.",
     image: "/work/suh-website.webp",
@@ -109,7 +109,7 @@ export const pages = [
     file: "404.html",
     path: "/404.html",
     entry: "/src/pages/not-found.jsx",
-    title: "Page not found | Yuvraj Singh",
+    title: "Page not found | Shyam Tech Solutions",
     description: "That page does not exist. Here are the pages that do.",
     image: "/work/suh-website.webp",
     imageAlt: "The SUH Tech website, built and running live",

@@ -23,6 +23,7 @@ function isCurrent(href, path) {
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(null);
   const [path] = useState(() => withSlash(window.location.pathname));
 
   useEffect(() => {
@@ -41,18 +42,18 @@ export default function Nav() {
 
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="wrap nav-inner">
+      <div className="nav-inner">
         <a
           href="/"
           className="nav-brand"
           onClick={() => setOpen(false)}
           aria-current={path === "/" ? "page" : undefined}
         >
-          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <img src="/favicon.svg" alt="" width="34" height="34" />
           <span>{site.brand}</span>
         </a>
 
-        <nav className="nav-links" aria-label="Main">
+        <nav className="nav-links" aria-label="Main" onMouseLeave={() => setHovered(null)}>
           {links.map((l) => {
             const current = isCurrent(l.href, path);
             return (
@@ -61,7 +62,15 @@ export default function Nav() {
                 href={l.href}
                 className={current ? "is-active" : ""}
                 aria-current={current ? "page" : undefined}
+                onMouseEnter={() => setHovered(l.href)}
               >
+                {hovered === l.href && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
                 {l.label}
               </a>
             );

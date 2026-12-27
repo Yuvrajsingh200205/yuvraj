@@ -16,9 +16,9 @@ export default function CtaBand({ title, text, links }) {
         </div>
         <nav className="cta-band-links" aria-label="Where to next">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="btn btn-ghost">
+            <a key={l.href} href={l.href} className={`btn ${l.href === "/contact/" ? "btn-primary" : "btn-ghost"}`}>
               {l.label}
-              <Icon name="external" size={16} />
+              <Icon name="arrow" size={16} />
             </a>
           ))}
         </nav>

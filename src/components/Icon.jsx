@@ -37,6 +37,18 @@ const paths = {
       <path d="M5 12h14" />
     </>
   ),
+  arrow: (
+    <>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  ),
+  back: (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  ),
   drag: (
     <>
       <path d="m9 7-5 5 5 5" />

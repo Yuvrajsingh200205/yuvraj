@@ -3,109 +3,73 @@
   background: var(--white);
 }
 
-.svc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1.5px solid var(--ink);
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .svc {
-  border-bottom: 1px solid var(--line);
-}
-
-.svc h3 {
-  font: inherit;
-  letter-spacing: normal;
-}
-
-.svc-trigger {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
-  align-items: center;
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  padding: clamp(1.25rem, 3vw, 2rem) 0;
-  background: none;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-}
-
-.svc-title {
-  font-family: var(--font-display);
-  font-size: var(--t-xl);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  transition: color 0.3s var(--ease), transform 0.4s var(--ease);
-}
-
-.svc-trigger:hover .svc-title,
-.svc.is-open .svc-title {
-  color: var(--cobalt);
-}
-
-.svc-trigger:hover .svc-title {
-  transform: translateX(6px);
-}
-
-.svc-line {
-  color: var(--slate);
-  font-size: var(--t-md);
-  line-height: 1.4;
-}
-
-.svc-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line);
-  display: grid;
-  place-items: center;
-  transition:
-    transform 0.4s var(--ease),
-    background-color 0.3s,
-    color 0.3s,
-    border-color 0.3s;
-}
-
-.svc.is-open .svc-icon {
-  transform: rotate(45deg);
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.svc-body {
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  border-radius: 28px;
+  background: var(--paper-2);
   overflow: hidden;
 }
 
-.svc-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  padding-bottom: 2.25rem;
+.svc-crm,
+.svc-shopify {
+  grid-column: span 5;
 }
 
-.svc-detail {
+.svc-crm {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.svc-shopify {
+  background: var(--signal);
+}
+
+.svc.svc-shopify h3 {
+  max-width: 5em;
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+  line-height: 0.95;
+}
+
+.svc h3 {
+  font-size: var(--t-xl);
+  letter-spacing: -0.035em;
+}
+
+.svc-body {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem 2rem;
+}
+
+.svc-websites .svc-body,
+.svc-apps .svc-body {
+  grid-template-columns: 1fr 1fr;
+}
+
+.svc-shopify .svc-body {
+  flex: 1;
+  align-content: space-between;
+}
+
+.svc-copy {
+  display: grid;
+  gap: 0.8rem;
   align-content: start;
 }
 
-.svc-detail p {
-  max-width: 34rem;
-}
-
-.svc-stack {
-  color: var(--slate);
-  font-size: var(--t-sm);
-}
-
-.svc-stack strong {
-  color: var(--ink);
-  font-weight: 600;
+.svc-line {
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .svc-includes {
@@ -113,7 +77,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
   align-content: start;
 }
 
@@ -124,61 +88,140 @@
 }
 
 .svc-includes svg {
-  color: var(--cobalt);
   flex: none;
   transform: translateY(2px);
 }
 
 .svc-seen {
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-  padding: 1.1rem 1.2rem;
-  border-radius: 14px;
-  background: var(--cobalt-soft);
-}
-
-.svc-seen p {
-  font-weight: 600;
-  font-size: var(--t-sm);
-  color: var(--cobalt);
-  margin-bottom: 0.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .svc-seen a {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
   font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
-  border-bottom: 1px solid rgba(35, 64, 217, 0.18);
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.svc-seen a:last-child {
-  border-bottom: 0;
+.svc-crm .svc-seen a {
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .svc-seen a:hover {
-  color: var(--cobalt);
+  background: var(--white);
+  color: var(--ink);
 }
 
-@media (max-width: 900px) {
-  .svc-trigger {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.4rem 1rem;
+.svc-stack {
+  margin-top: auto;
+  font-size: var(--t-sm);
+}
+
+/* ── Visuals ── */
+.svc-shots,
+.svc-shot {
+  position: relative;
+  flex: 1 0 auto;
+  height: clamp(190px, 24vw, 310px);
+  margin: calc(-1 * clamp(1.25rem, 2.6vw, 2.25rem));
+  margin-bottom: 0;
+  overflow: hidden;
+  background: var(--brand);
+}
+
+.svc-shots img,
+.svc-shot img {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 24px 40px -22px rgba(0, 14, 16, 0.7);
+  transition: transform 0.7s var(--ease);
+}
+
+.svc-shots img {
+  width: 62%;
+}
+
+.svc-shots img:first-child {
+  left: 5%;
+  top: 12%;
+  transform: rotate(-4deg);
+}
+
+.svc-shots img:last-child {
+  right: 4%;
+  top: 30%;
+  transform: rotate(3deg);
+}
+
+.svc:hover .svc-shots img:first-child {
+  transform: rotate(-6deg) translate(-8px, -6px);
+}
+
+.svc:hover .svc-shots img:last-child {
+  transform: rotate(5deg) translate(8px, -10px);
+}
+
+.svc-shot {
+  background: #bfe6b4;
+}
+
+.svc-shot img {
+  width: 84%;
+  left: 8%;
+  top: 14%;
+}
+
+.svc:hover .svc-shot img {
+  transform: translateY(-14px);
+}
+
+.svc-modules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.svc-modules li {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(47, 208, 192, 0.16);
+  color: #c4f3ed;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.svc-modules li:nth-child(4n + 2) {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .svc,
+  .svc-crm,
+  .svc-shopify {
+    grid-column: 1 / -1;
   }
-  .svc-line {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: 1rem;
+  .svc-shots,
+  .svc-shot {
+    height: clamp(200px, 42vw, 360px);
   }
-  .svc-icon {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .svc-grid {
-    grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+  .svc-websites .svc-body,
+  .svc-apps .svc-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

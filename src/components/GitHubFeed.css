@@ -88,7 +88,7 @@
   min-width: 26px;
   padding: 0.05rem 0.45rem;
   border-radius: 999px;
-  background: rgba(14, 23, 38, 0.08);
+  background: rgba(6, 40, 43, 0.08);
   font-size: 0.8rem;
   text-align: center;
 }
@@ -178,8 +178,8 @@
 }
 
 .repo:hover .repo-go {
-  background: var(--cobalt);
-  border-color: var(--cobalt);
+  background: var(--brand);
+  border-color: var(--brand);
   color: var(--white);
 }
 

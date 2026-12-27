@@ -11,6 +11,7 @@ export const categories = {
 export const featured = [
   {
     id: "suh-admin",
+    tone: "#dde5ff",
     title: "SUH Tech admin panel",
     client: "SUH Tech Pvt. Ltd.",
     category: "crm",
@@ -29,6 +30,7 @@ export const featured = [
   },
   {
     id: "flavoro",
+    tone: "#dcf1d6",
     title: "Flavoro food ordering",
     client: "Personal product build",
     category: "app",
@@ -46,6 +48,7 @@ export const featured = [
   },
   {
     id: "schotest",
+    tone: "#ffe5ab",
     title: "Schotest Public School",
     client: "Built during my internship at Schotest, Gurgaon",
     category: "website",
@@ -63,6 +66,7 @@ export const featured = [
   },
   {
     id: "kings",
+    tone: "#f9d3d6",
     title: "King's College International",
     client: "Education group landing page",
     category: "website",
@@ -80,6 +84,7 @@ export const featured = [
   },
   {
     id: "wendigo",
+    tone: "#cfe6f7",
     title: "Wendigo IT health check",
     client: "Internship project",
     category: "website",

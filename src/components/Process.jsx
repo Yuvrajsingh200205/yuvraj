@@ -34,9 +34,10 @@ export default function Process() {
         <ol className="steps">
           {steps.map((s, i) => (
             <li key={s.title} className="step">
-              <span className="step-num">{i + 1}</span>
-              <h3>{s.title}</h3>
               <p className="step-time">{s.time}</p>
+              <h3>
+                {i + 1}. {s.title}
+              </h3>
               <p>{s.text}</p>
             </li>
           ))}

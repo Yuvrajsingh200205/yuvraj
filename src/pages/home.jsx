@@ -10,7 +10,7 @@ mount(
   <>
     <Hero />
     <Services />
-    <Work limit={2} />
+    <Work limit={3} />
     <Process />
     <Testimonials />
     <CtaBand

@@ -39,7 +39,7 @@
 }
 
 .faq-trigger:hover {
-  color: var(--cobalt);
+  color: var(--brand);
 }
 
 .faq-icon {
@@ -58,8 +58,8 @@
 }
 
 .faq-trigger:hover .faq-icon {
-  border-color: var(--cobalt);
-  color: var(--cobalt);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .faq-item.is-open .faq-icon {

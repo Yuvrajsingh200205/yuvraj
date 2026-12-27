@@ -4,7 +4,7 @@
   background: var(--ink);
   padding: clamp(6px, 1vw, 10px);
   box-shadow:
-    0 40px 80px -40px rgba(14, 23, 38, 0.55),
+    0 40px 80px -40px rgba(6, 40, 43, 0.55),
     0 2px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
@@ -17,7 +17,7 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  background: #14248a;
+  background: #0a4246;
 }
 
 .bp-layers,
@@ -43,7 +43,7 @@
 .bp-tint {
   position: absolute;
   inset: 0;
-  background: #1a2fa8;
+  background: #0a5a5e;
   mix-blend-mode: screen;
 }
 
@@ -73,7 +73,7 @@
   width: 2px;
   margin-left: -1px;
   background: var(--white);
-  box-shadow: 0 0 0 1px rgba(14, 23, 38, 0.25);
+  box-shadow: 0 0 0 1px rgba(6, 40, 43, 0.25);
   outline: none;
 }
 
@@ -89,7 +89,7 @@
   color: var(--ink);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px -8px rgba(14, 23, 38, 0.5);
+  box-shadow: 0 10px 24px -8px rgba(6, 40, 43, 0.5);
   transition: transform 0.25s var(--ease);
 }
 
@@ -126,7 +126,7 @@
   right: 14px;
   color: var(--ink);
   background: var(--white);
-  box-shadow: 0 4px 14px -6px rgba(14, 23, 38, 0.4);
+  box-shadow: 0 4px 14px -6px rgba(6, 40, 43, 0.4);
 }
 
 /* ── Project switcher ── */

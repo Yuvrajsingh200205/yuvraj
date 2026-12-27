@@ -4,7 +4,7 @@ Portfolio and landing page for my web studio: websites, CRMs and custom web apps
 Every project on the site is real, and each one links to a live site or public code.
 
 Built with **React 18**, **Vite** and **Framer Motion**. Fonts are self-hosted
-(Bricolage Grotesque and Figtree), so there are no third-party requests except the
+(Funnel Display and Funnel Sans), so there are no third-party requests except the
 GitHub API.
 
 ## Run it

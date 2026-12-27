@@ -3,11 +3,11 @@ import CrmShowcase from "./CrmShowcase";
 import Icon from "./Icon";
 import "./Work.css";
 
-function Browser({ project, large }) {
+function Browser({ project }) {
   const host = new URL(project.live).host;
   return (
     <a
-      className={`browser ${large ? "is-large" : ""}`}
+      className="browser"
       href={project.live}
       target="_blank"
       rel="noreferrer"
@@ -28,33 +28,32 @@ function Browser({ project, large }) {
   );
 }
 
-function CaseStudy({ project, large }) {
+function CaseStudy({ project, index }) {
   return (
-    <article className={`case ${large ? "case-large" : ""}`}>
-      <Browser project={project} large={large} />
+    <article className="case" style={{ "--tone": project.tone, "--i": index }}>
       <div className="case-body">
         <p className="case-meta">
-          <span className="case-kind">{categories[project.category]}</span>
+          <strong>{categories[project.category]}</strong>
           <span>{project.client}</span>
         </p>
         <h3>{project.title}</h3>
         <p className="case-summary">{project.summary}</p>
-        {large && (
-          <ul className="case-built">
-            {project.built.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-        )}
-        <ul className="chips" aria-label="Built with">
-          {project.stack.map((s) => (
-            <li key={s}>{s}</li>
+        <ul className="case-built">
+          {project.built.map((b) => (
+            <li key={b}>
+              <Icon name="check" size={16} />
+              {b}
+            </li>
           ))}
         </ul>
+        <p className="case-note">
+          {project.stack.join(", ")}
+          {project.note && `. ${project.note}.`}
+        </p>
         <div className="case-links">
           <a href={project.live} target="_blank" rel="noreferrer" className="case-link primary">
-            <span className="live-dot" />
-            Live site
+            Open live site
+            <Icon name="external" size={16} />
           </a>
           {project.code && (
             <a href={project.code} target="_blank" rel="noreferrer" className="case-link">
@@ -63,26 +62,25 @@ function CaseStudy({ project, large }) {
             </a>
           )}
         </div>
-        {project.note && <p className="case-note">{project.note}</p>}
       </div>
+      <Browser project={project} />
     </article>
   );
 }
 
 /**
- * `limit` caps how many of the smaller case studies show, for the
+ * `limit` caps how many case studies show, for the
  * home page. Left out, every project renders and the CRM walkthrough
  * comes with it: that is the dedicated work page.
  */
 export default function Work({ limit, heading = "h2" }) {
   const H = heading;
-  const [lead, ...rest] = featured;
   const full = typeof limit !== "number";
-  const shown = full ? rest : rest.slice(0, limit);
-  const notShown = rest.length - shown.length;
+  const shown = full ? featured : featured.slice(0, limit);
+  const notShown = featured.length - shown.length;
 
   return (
-    <section className="work dark" id="work">
+    <section className="work" id="work">
       <div className="wrap">
         <div className="section-head">
           <H>Selected work</H>
@@ -92,21 +90,18 @@ export default function Work({ limit, heading = "h2" }) {
           </p>
         </div>
 
-        <CaseStudy project={lead} large />
-        {full && <CrmShowcase />}
-
-        <div className="case-grid">
-          {shown.map((p) => (
-            <CaseStudy key={p.id} project={p} />
+        <div className="case-stack">
+          {shown.map((p, i) => (
+            <CaseStudy key={p.id} project={p} index={i} />
           ))}
         </div>
+        {full && <CrmShowcase />}
 
         {notShown > 0 && (
           <p className="work-more">
-            <a href="/work/">
-              See all {featured.length} projects, with the CRM walkthrough and the full
-              GitHub list
-              <Icon name="external" size={16} />
+            <a href="/work/" className="btn btn-ghost">
+              See all the work
+              <Icon name="arrow" size={16} />
             </a>
           </p>
         )}

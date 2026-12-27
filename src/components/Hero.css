@@ -1,53 +1,55 @@
 .hero {
-  padding-top: calc(72px + clamp(2.5rem, 7vw, 5.5rem));
-  padding-bottom: clamp(4rem, 9vw, 7rem);
-  background:
-    linear-gradient(var(--paper) 0 0) padding-box,
-    var(--paper);
   position: relative;
+  overflow: hidden;
+  padding-top: clamp(7.5rem, 15vh, 10rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background: var(--ink);
+  color: var(--white);
 }
 
-/* faint drafting grid behind the hero */
+/* The barbs of the feather: rings that share the fan's pivot point */
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(35, 64, 217, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 64, 217, 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+  left: 50%;
+  bottom: -900px;
+  width: 2400px;
+  height: 2400px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 58px,
+    rgba(47, 208, 192, 0.13) 58px 60px
+  );
+  mask-image: linear-gradient(transparent 12%, #000 60%);
+  -webkit-mask-image: linear-gradient(transparent 12%, #000 60%);
   pointer-events: none;
 }
 
-.hero .wrap {
+.hero > * {
   position: relative;
 }
 
 .hero-copy {
   display: grid;
-  gap: clamp(1.5rem, 3.5vw, 2.5rem);
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  justify-items: center;
+  gap: clamp(1.25rem, 2.6vw, 1.75rem);
+  text-align: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.97;
-}
-
-@media (min-width: 700px) {
-  .hero-line {
-    white-space: nowrap;
-  }
+  font-size: clamp(2.7rem, 0.6rem + 8.4vw, 7.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
 }
 
 .hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding: 0 0.06em 0.16em;
+  margin-bottom: -0.16em;
 }
 
 .hero-line > span {
@@ -55,29 +57,148 @@
 }
 
 .hero-side {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
 }
 
 .hero-side p {
-  color: var(--slate);
+  max-width: 35rem;
+  color: #c9dcdb;
   font-size: var(--t-md);
-  line-height: 1.5;
-  max-width: 30rem;
+  line-height: 1.45;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
 }
 
+.hero-ghost {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
 
-@media (max-width: 480px) {
-  .hero-actions .btn {
-    flex: 1 1 100%;
+.hero-ghost:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Fan ── */
+.fan {
+  --card: clamp(270px, 46vw, 680px);
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.fan-stage {
+  position: relative;
+  width: var(--card);
+  aspect-ratio: 16 / 9.4;
+  margin-inline: auto;
+}
+
+.fan-card {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: clamp(12px, 1.6vw, 20px);
+  overflow: hidden;
+  background: var(--ink-2);
+  cursor: pointer;
+  transform-origin: 50% 130%;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 30px 60px -24px rgba(0, 14, 16, 0.75);
+}
+
+.fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.fan-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transition: opacity 0.4s;
+}
+
+.fan-card:hover .fan-shade {
+  opacity: 0 !important;
+}
+
+.fan-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-inline: var(--gutter);
+}
+
+.fan-bar > button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.fan-bar > button:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.fan-caption {
+  width: 19rem;
+  text-align: center;
+}
+
+.fan-caption a {
+  display: grid;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.fan-caption strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.fan-caption span {
+  color: var(--slate-light);
+  font-size: var(--t-sm);
+}
+
+.fan-caption a:hover strong {
+  color: var(--signal);
+}
+
+@media (max-width: 640px) {
+  .fan {
+    --card: 72vw;
+  }
+  .fan-stage {
+    aspect-ratio: 4 / 3;
+  }
+  .fan-caption {
+    flex: 1;
+    width: auto;
   }
 }

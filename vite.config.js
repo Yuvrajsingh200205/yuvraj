@@ -104,7 +104,7 @@ function seoHead() {
         const tags = [
           { tag: "title", children: page.title, injectTo: "head" },
           { tag: "meta", attrs: { name: "description", content: page.description }, injectTo: "head" },
-          { tag: "meta", attrs: { name: "theme-color", content: "#0e1726" }, injectTo: "head" },
+          { tag: "meta", attrs: { name: "theme-color", content: "#06282b" }, injectTo: "head" },
           { tag: "link", attrs: { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }, injectTo: "head" },
           { tag: "meta", attrs: { property: "og:type", content: "website" }, injectTo: "head" },
           { tag: "meta", attrs: { property: "og:site_name", content: site.brand }, injectTo: "head" },

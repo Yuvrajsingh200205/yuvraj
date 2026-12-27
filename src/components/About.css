@@ -57,7 +57,7 @@
   display: grid;
   gap: 0.7rem;
   border-radius: 16px;
-  background: var(--cobalt-soft);
+  background: var(--brand-soft);
 }
 
 .about-promises li {
@@ -68,7 +68,7 @@
 }
 
 .about-promises svg {
-  color: var(--cobalt);
+  color: var(--brand);
   flex: none;
   transform: translateY(3px);
 }
@@ -99,11 +99,11 @@
   height: 12px;
   border-radius: 50%;
   background: var(--paper);
-  border: 2px solid var(--cobalt);
+  border: 2px solid var(--brand);
 }
 
 .timeline li:first-child::before {
-  background: var(--cobalt);
+  background: var(--brand);
 }
 
 .timeline-head {
@@ -119,7 +119,7 @@
 }
 
 .timeline-where {
-  color: var(--cobalt);
+  color: var(--brand);
   font-weight: 500;
   font-size: 0.95rem;
 }

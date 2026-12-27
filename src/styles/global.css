@@ -1,21 +1,21 @@
 /* ── Tokens ─────────────────────────────────────────────────── */
 :root {
-  --paper: #eef1f5;
-  --paper-2: #e3e8ef;
+  --paper: #f4f7f6;
+  --paper-2: #e4eeec;
   --white: #ffffff;
-  --ink: #0e1726;
-  --ink-2: #1b2638;
-  --slate: #586276;
-  --slate-light: #9aa4b6;
-  --cobalt: #2340d9;
-  --cobalt-bright: #5b74ff;
-  --cobalt-soft: #dce2fb;
-  --signal: #ffc93c;
-  --line: rgba(14, 23, 38, 0.12);
+  --ink: #06282b;
+  --ink-2: #0c373a;
+  --slate: #4a6163;
+  --slate-light: #a6c0c0;
+  --brand: #007472;
+  --brand-bright: #2fd0c0;
+  --brand-soft: #d3eeea;
+  --signal: #ffb627;
+  --line: rgba(6, 40, 43, 0.12);
   --line-dark: rgba(255, 255, 255, 0.12);
 
-  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Sans Variable", system-ui, sans-serif;
+  --font-body: "Funnel Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale (perfect fourth, 1.333) */
   --t-sm: 0.875rem;
@@ -26,7 +26,7 @@
   --t-2xl: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
 
   --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 1200px;
+  --max: 1280px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -85,13 +85,13 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalt-bright);
+  outline: 3px solid var(--brand-bright);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--cobalt);
+  background: var(--brand);
   color: var(--white);
 }
 
@@ -100,6 +100,21 @@ p {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Clears the floating nav on every page that opens without a hero */
+main > :first-child:not(.hero) {
+  padding-top: clamp(8.5rem, 14vw, 11rem);
+}
+
+main h1 {
+  font-size: var(--t-2xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+[id] {
+  scroll-margin-top: 104px;
 }
 
 .section-head {
@@ -174,11 +189,11 @@ p {
 }
 
 .btn-primary {
-  background: var(--cobalt);
-  color: var(--white);
+  background: var(--signal);
+  color: var(--ink);
 }
 .btn-primary:hover {
-  background: var(--ink);
+  background: #ffc95c;
 }
 
 .btn-ghost {

@@ -44,6 +44,9 @@ export default function Footer() {
           </a>
         </div>
       </div>
+      <p className="footer-mark" aria-hidden="true">
+        {site.brand}
+      </p>
       <div className="wrap footer-base">
         <p>
           © {new Date().getFullYear()} {site.brand}. Designed and built in-house.

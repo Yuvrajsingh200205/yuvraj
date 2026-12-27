@@ -91,3 +91,19 @@
   line-height: 0;
   border-radius: 8px;
 }
+
+.footer {
+  overflow: hidden;
+}
+
+.footer-mark {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 9.7vw;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: #12494d;
+}

@@ -8,13 +8,12 @@ export const site = {
   // Live origin, no trailing slash, e.g. "https://yuvrajsingh.in".
   // Used for canonical URLs, sitemap.xml, robots.txt and the social
   // preview images. Leave it empty and the build will warn you.
-  // TODO: set this when the custom domain is connected.
-  url: "",
+  url: "https://shyamtechsolutions.in",
 
   // Your studio / startup name. Shown in the nav, footer and page title.
-  brand: "Yuvraj Singh",
+  brand: "Shyam Tech Solutions",
   // Small line under the brand in the footer.
-  brandLine: "Independent web studio, Delhi NCR",
+  brandLine: "Websites, CRMs and web apps. Delhi NCR",
 
   founder: {
     name: "Yuvraj Singh",

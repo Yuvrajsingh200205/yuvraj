@@ -11,7 +11,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cobalt);
+  color: var(--brand);
   margin-bottom: 1rem;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .msg-body a {
-  color: var(--cobalt);
+  color: var(--brand);
   text-underline-offset: 3px;
 }
 
@@ -68,7 +68,7 @@
 }
 
 .msg-links a:hover {
-  color: var(--cobalt);
+  color: var(--brand);
 }
 
 .msg-links strong {
